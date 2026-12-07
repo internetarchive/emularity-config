@@ -1564,7 +1564,7 @@ globalThis.Module = null;
    };
 
    SAERunner.prototype.requestFullScreen = function () {
-     getfullscreenenabler().call(this._canvas);
+     getfullscreenenabler(this._canvas).call(this._canvas);
    };
 
    /*
@@ -1654,7 +1654,7 @@ globalThis.Module = null;
    V86Runner.prototype.onReset = function (_func) { };
 
    V86Runner.prototype.requestFullScreen = function () {
-     getfullscreenenabler().call(this._canvas);
+     getfullscreenenabler(this._canvas).call(this._canvas);
    };
 
    /*
@@ -1785,7 +1785,7 @@ globalThis.Module = null;
    };
 
    CloudpilotRunner.prototype.requestFullScreen = function () {
-     getfullscreenenabler().call(this._canvas);
+     getfullscreenenabler(this._canvas).call(this._canvas);
    };
 
    /**
@@ -2428,7 +2428,7 @@ globalThis.Module = null;
      }
 
      this.isfullscreensupported = function () {
-        return !!(getfullscreenenabler());
+        return !!(getfullscreenenabler(canvas));
      };
 
      function setupFullScreen(game_data) {
@@ -2484,7 +2484,9 @@ globalThis.Module = null;
    /**
     * misc
     */
-   function getfullscreenenabler() {
+   // TODO I think this was maybe intended to be in Loader...? similar functions
+   // are in there and canvas was never in scope at this level...
+   function getfullscreenenabler(canvas) {
      return canvas.requestFullScreen || canvas.webkitRequestFullScreen || canvas.mozRequestFullScreen;
    }
 
