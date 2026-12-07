@@ -1848,7 +1848,6 @@ globalThis.Module = null;
                                            e.gamepad.index, e.gamepad.id);
                              });
 
-     let css_resolution, aspectRatio;
      // right off the bat we set the canvas's inner dimensions to
      // whatever it's current css dimensions are; this isn't likely to be
      // the same size that dosbox/jsmame will set it to, but it avoids
@@ -1881,11 +1880,6 @@ globalThis.Module = null;
 
      this.setCSSResolution = function(_resolution) {
        css_resolution = _resolution;
-       return this;
-     };
-
-     this.setAspectRatio = function(_aspectRatio) {
-       aspectRatio = _aspectRatio;
        return this;
      };
 
@@ -2144,7 +2138,7 @@ globalThis.Module = null;
 
        function setup_runner() {
          const runner = new game_data.runner(canvas, game_data);
-         resizeCanvas(canvas, game_data.scale, game_data.nativeResolution, game_data.aspectRatio);
+         resizeCanvas(canvas, game_data.scale, game_data.nativeResolution);
          runner.onStarted(function () {
                             splash.finished_loading = true;
                             splash.hide();
@@ -2274,7 +2268,7 @@ globalThis.Module = null;
               };
      };
 
-     const resizeCanvas = function (canvas, scale, resolution, _aspectRatio) {
+     const resizeCanvas = function (canvas, scale, resolution) {
        if (scale && resolution) {
          // optimizeSpeed is the standardized value. different
          // browsers support different values; they will all ignore
