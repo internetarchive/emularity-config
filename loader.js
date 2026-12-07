@@ -2081,7 +2081,7 @@ globalThis.Module = null;
 
                       // Don't let arrow, pg up/down, home, end affect page position
                       blockSomeKeys();
-                      setupFullScreen();
+                      setupFullScreen(game_data);
                       disableRightClickContextMenu(canvas);
 
                       // Emscripten doesn't use the proper prefixed functions for fullscreen requests,
@@ -2431,10 +2431,10 @@ globalThis.Module = null;
         return !!(getfullscreenenabler());
      };
 
-     function setupFullScreen() {
+     function setupFullScreen(game_data) {
        const fullScreenChangeHandler = function() {
                                          if (!(document.mozFullScreenElement || document.fullScreenElement)) {
-                                           resizeCanvas(canvas, scale, css_resolution, aspectRatio);
+                                           resizeCanvas(canvas, game_data.scale, game_data.native_resolution);
                                          }
                                        };
        if ('onfullscreenchange' in document) {
