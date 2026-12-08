@@ -1530,7 +1530,7 @@ globalThis.Module = null;
    }
 
    SAERunner.prototype.start = function () {
-     this._sae.start();
+     console.log(this._sae.start());
    };
 
    SAERunner.prototype.pause = function () {
