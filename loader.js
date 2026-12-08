@@ -1570,7 +1570,7 @@ globalThis.Module = null;
    };
 
    SAERunner.prototype.requestFullScreen = function () {
-     getfullscreenenabler().call(this._canvas);
+     getfullscreenenabler(this._canvas).call(this._canvas);
    };
 
    /*
@@ -1660,7 +1660,7 @@ globalThis.Module = null;
    V86Runner.prototype.onReset = function (_func) { };
 
    V86Runner.prototype.requestFullScreen = function () {
-     getfullscreenenabler().call(this._canvas);
+     getfullscreenenabler(this._canvas).call(this._canvas);
    };
 
    /*
@@ -1791,7 +1791,7 @@ globalThis.Module = null;
    };
 
    CloudpilotRunner.prototype.requestFullScreen = function () {
-     getfullscreenenabler().call(this._canvas);
+     getfullscreenenabler(this._canvas).call(this._canvas);
    };
 
    /**
@@ -1854,7 +1854,6 @@ globalThis.Module = null;
                                            e.gamepad.index, e.gamepad.id);
                              });
 
-     let css_resolution, aspectRatio;
      // right off the bat we set the canvas's inner dimensions to
      // whatever it's current css dimensions are; this isn't likely to be
      // the same size that dosbox/jsmame will set it to, but it avoids
@@ -1887,11 +1886,6 @@ globalThis.Module = null;
 
      this.setCSSResolution = function(_resolution) {
        css_resolution = _resolution;
-       return this;
-     };
-
-     this.setAspectRatio = function(_aspectRatio) {
-       aspectRatio = _aspectRatio;
        return this;
      };
 
@@ -2093,7 +2087,7 @@ globalThis.Module = null;
 
                       // Don't let arrow, pg up/down, home, end affect page position
                       blockSomeKeys();
-                      setupFullScreen();
+                      setupFullScreen(game_data);
                       disableRightClickContextMenu(canvas);
 
                       // Emscripten doesn't use the proper prefixed functions for fullscreen requests,
@@ -2150,7 +2144,7 @@ globalThis.Module = null;
 
        function setup_runner() {
          const runner = new game_data.runner(canvas, game_data);
-         resizeCanvas(canvas, game_data.scale, game_data.nativeResolution, game_data.aspectRatio);
+         resizeCanvas(canvas, game_data.scale, game_data.nativeResolution);
          runner.onStarted(function () {
                             splash.finished_loading = true;
                             splash.hide();
@@ -2280,7 +2274,7 @@ globalThis.Module = null;
               };
      };
 
-     const resizeCanvas = function (canvas, scale, resolution, _aspectRatio) {
+     const resizeCanvas = function (canvas, scale, resolution) {
        if (scale && resolution) {
          // optimizeSpeed is the standardized value. different
          // browsers support different values; they will all ignore
@@ -2440,13 +2434,13 @@ globalThis.Module = null;
      }
 
      this.isfullscreensupported = function () {
-        return !!(getfullscreenenabler());
+        return !!(getfullscreenenabler(canvas));
      };
 
-     function setupFullScreen() {
+     function setupFullScreen(game_data) {
        const fullScreenChangeHandler = function() {
                                          if (!(document.mozFullScreenElement || document.fullScreenElement)) {
-                                           resizeCanvas(canvas, scale, css_resolution, aspectRatio);
+                                           resizeCanvas(canvas, game_data.scale, game_data.native_resolution);
                                          }
                                        };
        if ('onfullscreenchange' in document) {
@@ -2496,7 +2490,9 @@ globalThis.Module = null;
    /**
     * misc
     */
-   function getfullscreenenabler() {
+   // TODO I think this was maybe intended to be in Loader...? similar functions
+   // are in there and canvas was never in scope at this level...
+   function getfullscreenenabler(canvas) {
      return canvas.requestFullScreen || canvas.webkitRequestFullScreen || canvas.mozRequestFullScreen;
    }
 
