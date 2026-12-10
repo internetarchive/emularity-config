@@ -764,7 +764,7 @@ globalThis.Module = null;
      }
 
      const get_emulator_config_url = function (module) {
-       return get_cors_url('emularity-engine', module + '.json');
+       return get_cors_url('emularity-engine', module.slice(0,2) +'/' + module + '.json');
      };
 
      const get_other_emulator_config_url = function (module) {
@@ -789,7 +789,7 @@ globalThis.Module = null;
      };
 
      const get_js_url = function (js_filename) {
-       return get_cors_url('emularity-engine', js_filename);
+       return get_cors_url('emularity-engine', js_filename.slice(0,2) + "/" + js_filename);
      };
 
      return emulator;
